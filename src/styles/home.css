@@ -51,21 +51,40 @@
 }
 
 .hx-live b {
+  position: relative;
   display: block;
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--success);
+}
+
+.hx-live b::before,
+.hx-live b::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.hx-live b::before {
+  background: rgba(18, 201, 130, 0.35);
   animation: hxPulse 2s infinite;
+  will-change: transform, opacity;
+}
+
+.hx-live b::after {
+  background: var(--success);
 }
 
 @keyframes hxPulse {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(18, 201, 130, 0.35);
+    transform: scale(1);
+    opacity: 0.35;
   }
   50% {
-    box-shadow: 0 0 0 4px rgba(18, 201, 130, 0);
+    transform: scale(2.143);
+    opacity: 0;
   }
 }
 
@@ -147,7 +166,7 @@
   box-shadow: 0 0 0 1px #ecedf3;
   opacity: 0.42;
   filter: saturate(0.35);
-  transition: opacity 0.3s, filter 0.3s, box-shadow 0.3s;
+  transition: opacity 0.3s;
 }
 
 .hx-team svg.on {
@@ -297,6 +316,62 @@
   transform: translateY(calc(var(--hs) * -64px));
   opacity: calc(1 - var(--hs) * 0.72);
   will-change: transform, opacity;
+}
+
+@keyframes hxHeroIn {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-64px);
+    opacity: 0.28;
+  }
+}
+
+@keyframes hxHeroTilt {
+  from {
+    transform: rotateX(12.88deg) scale(0.9724);
+  }
+  to {
+    transform: rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes hxHeroTiltMobile {
+  from {
+    transform: rotateX(8.28deg) scale(0.9816);
+  }
+  to {
+    transform: rotateX(0deg) scale(1);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .hx-in {
+    animation: hxHeroIn linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 clamp(420px, 100vh, 760px);
+  }
+
+  .hx-win {
+    animation: hxHeroTilt linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 clamp(420px, 100vh, 760px);
+  }
+
+  @media (max-width: 760px) {
+    .hx-win {
+      animation-name: hxHeroTiltMobile;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hx-in,
+    .hx-win {
+      animation: none;
+    }
+  }
 }
 
 .hx-badge {
@@ -708,10 +783,12 @@
 
 .hx-progress i {
   display: block;
+  width: 100%;
   height: 100%;
   border-radius: inherit;
   background: linear-gradient(90deg, #2533ff, #8b5cf6 55%, #b18aff);
-  transition: width 0.7s var(--ease-out);
+  transform-origin: left center;
+  transition: transform 0.7s var(--ease-out);
 }
 
 .hx-stage {

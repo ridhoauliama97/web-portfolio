@@ -378,6 +378,7 @@
   pointer-events: none;
   filter: drop-shadow(0 20px 26px rgba(11, 11, 42, 0.1));
   animation: contactBob 5.2s ease-in-out infinite;
+  will-change: transform;
 }
 
 .contact-mascot svg {

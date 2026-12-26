@@ -352,6 +352,7 @@
   text-align: center;
   transform: translateX(-50%);
   animation: relayBob 4.8s ease-in-out infinite;
+  will-change: transform;
 }
 
 .relay-node:nth-of-type(2n) {
@@ -587,6 +588,7 @@
     width: auto;
     transform: none !important;
     animation: none;
+    will-change: auto;
   }
 
   .relay-compare {

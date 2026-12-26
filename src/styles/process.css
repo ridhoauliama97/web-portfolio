@@ -2176,6 +2176,7 @@
 
 .film-stat.on .burst-piece {
   animation: burstFloat var(--t) ease-in-out var(--d) infinite alternate;
+  will-change: transform, opacity;
 }
 
 @keyframes burstFloat {
@@ -2232,7 +2233,11 @@
   border-radius: 50%;
   transform: rotate(6deg);
   box-shadow: 0 24px 44px -26px rgba(11, 11, 42, 0.3);
+}
+
+.film-stat.on .film-stat-badge {
   animation: statBadgeBob 3.4s ease-in-out infinite;
+  will-change: transform;
 }
 
 .film-stat-badge svg {

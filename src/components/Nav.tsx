@@ -18,40 +18,75 @@ export function Nav() {
   }, [path]);
 
   useEffect(() => {
-    let frame = 0;
+    if (path !== '/') {
+      setActive('');
+      setDark(false);
+      return;
+    }
+    // Cache section offsets so scrolling never forces layout reads.
+    let positions: { id: string; top: number }[] = [];
+    let darkRange: { top: number; bottom: number } | null = null;
+    let cancelled = false;
+    let lastActive = '';
+    let lastDark = false;
+
     const update = () => {
-      frame = 0;
-      if (path !== '/') {
-        setActive('');
-        setDark(false);
-        return;
-      }
       const anchor = Math.min(window.innerHeight * 0.42, 420);
+      const probe = window.scrollY + anchor;
       let current = 'work';
+      for (const item of positions) {
+        if (item.top <= probe) current = item.id;
+      }
+      if (current !== lastActive) {
+        lastActive = current;
+        setActive(current);
+      }
+
+      let isDark = false;
+      if (darkRange) {
+        const line = window.scrollY + 46;
+        isDark = line >= darkRange.top && line <= darkRange.bottom;
+      }
+      if (isDark !== lastDark) {
+        lastDark = isDark;
+        setDark(isDark);
+      }
+    };
+
+    const measure = () => {
+      positions = [];
       for (const item of navItems) {
         const el = document.getElementById(item.id);
-        if (el && el.getBoundingClientRect().top <= anchor) current = item.id;
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        positions.push({ id: item.id, top: rect.top + window.scrollY });
       }
-      setActive((prev) => (prev === current ? prev : current));
-
       const details = document.getElementById('details');
-      let isDark = false;
       if (details) {
         const rect = details.getBoundingClientRect();
-        isDark = rect.top <= 46 && rect.bottom >= 46;
+        darkRange = { top: rect.top + window.scrollY, bottom: rect.bottom + window.scrollY };
+      } else {
+        darkRange = null;
       }
-      setDark((prev) => (prev === isDark ? prev : isDark));
+      update();
     };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
+
+    measure();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', measure);
+    let observer: ResizeObserver | undefined;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(measure);
+      observer.observe(document.body);
+    }
+    document.fonts?.ready.then(() => {
+      if (!cancelled) measure();
+    });
     return () => {
-      if (frame) cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      cancelled = true;
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', measure);
+      observer?.disconnect();
     };
   }, [path]);
 

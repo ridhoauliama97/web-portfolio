@@ -18,11 +18,14 @@ export function Hero({ onInquiry }: HeroProps) {
   const [error, setError] = useState('');
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Modern browsers drive the hero scroll fade/tilt on the compositor via CSS scroll timelines.
+    if (typeof CSS !== 'undefined' && CSS.supports('animation-timeline', 'scroll()')) return;
+    const el = sectionRef.current;
+    if (!el) return;
     let frame = 0;
     const update = () => {
       frame = 0;
-      const el = sectionRef.current;
-      if (!el) return;
       const limit = Math.max(420, Math.min(760, window.innerHeight));
       const t = Math.min(1, Math.max(0, window.scrollY / limit));
       el.style.setProperty('--hs', t.toFixed(3));

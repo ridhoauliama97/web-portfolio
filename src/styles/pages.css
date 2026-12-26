@@ -126,6 +126,7 @@
   height: auto;
   filter: drop-shadow(0 24px 30px rgba(11, 11, 42, 0.14));
   animation: heroMascotBob 4.2s ease-in-out infinite;
+  will-change: transform;
 }
 
 @keyframes heroMascotBob {

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Check } from 'lucide-react';
 import { Mascot } from './Mascot';
 import type { MascotType } from '../data/portfolio';
@@ -53,15 +53,39 @@ function Toast({ mascot, title, meta }: { mascot: MascotType; title: string; met
 
 export function HeroMockup() {
   const [stage, setStage] = useState(0);
+  const shotRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const timer = window.setInterval(() => {
-      if (document.visibilityState === 'visible') {
-        setStage((prev) => (prev + 1) % STAGE_COUNT);
-      }
-    }, 2900);
-    return () => window.clearInterval(timer);
+    const el = shotRef.current;
+    let timer = 0;
+    const start = () => {
+      if (timer) return;
+      timer = window.setInterval(() => {
+        if (document.visibilityState === 'visible') {
+          setStage((prev) => (prev + 1) % STAGE_COUNT);
+        }
+      }, 2900);
+    };
+    const stop = () => {
+      if (!timer) return;
+      window.clearInterval(timer);
+      timer = 0;
+    };
+    // Pause the demo loop while the hero is offscreen or the tab is hidden.
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      start();
+      return stop;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) start();
+      else stop();
+    });
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      stop();
+    };
   }, []);
 
   const ready = READY[stage];
@@ -69,6 +93,7 @@ export function HeroMockup() {
 
   return (
     <div
+      ref={shotRef}
       className="hx-shot"
       role="img"
       aria-label="Preview of the Hexoda project workspace: a launch plan for Nova with updates from strategy, design, frontend, backend and launch."
@@ -138,7 +163,7 @@ export function HeroMockup() {
               <b>Project plan</b>
               <span className="hx-count">{ready} of 5 milestones</span>
               <span className="hx-progress">
-                <i style={{ width: `${(ready / 5) * 100}%` }} />
+                <i style={{ transform: `scaleX(${ready / 5})` }} />
               </span>
             </div>
 

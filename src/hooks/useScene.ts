@@ -14,27 +14,49 @@ export function useSceneIndex(ref: RefObject<HTMLElement | null>, count: number)
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    let frame = 0;
+    let current = 0;
+    let top = 0;
+    let range = 1;
+    let measured = false;
+    let cancelled = false;
+
     const update = () => {
-      frame = 0;
+      if (!measured) return;
+      const progress = clamp((window.scrollY - top) / range);
+      const next = Math.min(count - 1, Math.floor(progress * count));
+      if (next !== current) {
+        current = next;
+        setIndex(next);
+      }
+    };
+
+    // Cache the section geometry; scroll updates are then pure arithmetic with no layout reads.
+    const measure = () => {
       const el = ref.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
-      const range = Math.max(1, rect.height - window.innerHeight);
-      const progress = clamp(-rect.top / range);
-      const next = Math.min(count - 1, Math.floor(progress * count));
-      setIndex((prev) => (prev === next ? prev : next));
+      top = rect.top + window.scrollY;
+      range = Math.max(1, rect.height - window.innerHeight);
+      measured = true;
+      update();
     };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
+
+    measure();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', measure);
+    let observer: ResizeObserver | undefined;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(measure);
+      observer.observe(document.body);
+    }
+    document.fonts?.ready.then(() => {
+      if (!cancelled) measure();
+    });
     return () => {
-      if (frame) cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      cancelled = true;
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', measure);
+      observer?.disconnect();
     };
   }, [ref, count]);
 
