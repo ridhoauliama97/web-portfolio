@@ -1,0 +1,319 @@
+/* Short-viewport tuning for phones in landscape / compact portrait sizes. */
+
+@media (max-width: 760px) and (max-height: 720px) {
+  /* Process */
+  .process-sticky {
+    padding-top: 82px;
+  }
+
+  .process-head .eyebrow {
+    display: none;
+  }
+
+  .process-head h2 {
+    font-size: 31px;
+  }
+
+  .process-stage {
+    margin-top: 12px;
+  }
+
+  .process-win {
+    height: min(544px, calc(100svh - 206px));
+    min-height: 0;
+  }
+
+  .process-caption {
+    margin-top: 6px;
+    font-size: 10px;
+  }
+
+  /* Film */
+  .film-scene,
+  .film-scene.reverse {
+    gap: 8px;
+    padding: 72px 12px 24px;
+  }
+
+  .film-icon {
+    display: none;
+  }
+
+  .film-title {
+    font-size: 31px;
+  }
+
+  .film-sub {
+    max-width: 350px;
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.38;
+  }
+
+  .film-main {
+    height: min(504px, calc(100svh - 262px));
+    min-height: 0;
+  }
+
+  .film-count {
+    display: none;
+  }
+
+  .film-stat-content {
+    margin-top: 5vh;
+  }
+
+  /* Memory */
+  .memory-inner {
+    gap: 8px;
+    padding-top: 64px;
+  }
+
+  .memory-icon {
+    display: none;
+  }
+
+  .memory-copy h2 {
+    font-size: 27px;
+  }
+
+  .memory-win-body {
+    height: min(560px, calc(100svh - 140px));
+    min-height: 0;
+  }
+
+  .memory-feed {
+    gap: 9px;
+    padding: 9px 10px 0;
+  }
+
+  .memory-exchange {
+    gap: 7px;
+  }
+
+  .memory-who {
+    margin-bottom: 2px;
+    font-size: 9.5px;
+  }
+
+  .memory-bubble {
+    padding: 6px 9px;
+    font-size: 10.5px;
+  }
+
+  .memory-chip {
+    margin-bottom: 3px;
+    padding: 2px 6px;
+    font-size: 8px;
+  }
+
+  .memory-msg.reply p {
+    font-size: 10.5px;
+    line-height: 1.38;
+  }
+
+  .memory-me,
+  .memory-reply-av {
+    width: 21px;
+    height: 21px;
+    font-size: 8.5px;
+  }
+
+  .memory-head {
+    padding: 7px 10px;
+  }
+
+  .memory-composer {
+    margin: 7px 9px 8px;
+    padding: 6px 6px 6px 9px;
+  }
+}
+
+@media (max-width: 760px) and (max-height: 650px) {
+  /* Craft */
+  .craft-confetti {
+    display: none;
+  }
+
+  .craft-word {
+    top: 7vh;
+    font-size: clamp(64px, 21vw, 110px);
+  }
+
+  .craft-stage {
+    top: 8vh;
+    width: min(228px, 31vh);
+    height: min(228px, 31vh);
+  }
+
+  .craft-panel {
+    bottom: 48px;
+  }
+
+  .craft-name {
+    font-size: 33px;
+  }
+
+  .craft-tagline {
+    max-width: 290px;
+    margin-top: 6px;
+    font-size: 16.5px;
+  }
+
+  .craft-desc {
+    display: none;
+  }
+
+  .craft-meta-row {
+    margin-top: 8px;
+    gap: 6px;
+  }
+
+  .customizer {
+    gap: 5px;
+    margin-top: 8px;
+  }
+
+  .custom-group {
+    padding: 3px 5px 3px 7px;
+  }
+
+  .custom-label {
+    font-size: 9.5px;
+  }
+
+  .custom-icon-btn {
+    width: 26px;
+    height: 26px;
+  }
+
+  .swatch {
+    width: 19px;
+    height: 19px;
+  }
+
+  .custom-random {
+    height: 34px;
+    padding: 0 10px;
+    font-size: 11px;
+  }
+
+  .craft-custom-actions {
+    margin-top: 7px;
+  }
+
+  .craft-start {
+    min-height: 38px;
+    padding: 8px 8px 8px 16px;
+    font-size: 12.5px;
+  }
+
+  .craft-dots {
+    bottom: 8px;
+  }
+
+  .craft-dot {
+    width: 31px;
+    height: 31px;
+  }
+
+  .craft-dot svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (max-width: 760px) and (max-height: 620px) {
+  /* Process: hide supporting bits so key content and CTA never collide */
+  .process-you {
+    display: none;
+  }
+
+  .process-kicker {
+    margin-bottom: 6px;
+  }
+
+  .process-field {
+    margin-top: 0;
+    padding: 7px 10px;
+  }
+
+  .process-field p {
+    font-size: 12px;
+  }
+
+  .process-assembling {
+    margin-top: 9px;
+  }
+
+  .process-assembling h3 {
+    font-size: 16px;
+  }
+
+  .process-card {
+    padding: 8px 9px;
+  }
+
+  .process-card > svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .process-card b {
+    font-size: 12px;
+  }
+
+  .process-card span {
+    font-size: 10px;
+  }
+
+  .process-pane-sub {
+    display: none;
+  }
+
+  .process-roadmap {
+    gap: 5px;
+    margin-top: 8px;
+  }
+
+  .process-road-row {
+    padding: 7px 9px;
+  }
+
+  .process-road-copy small {
+    display: none;
+  }
+
+  .process-code pre {
+    max-height: 98px;
+  }
+
+  .process-preview-canvas {
+    min-height: 96px;
+  }
+
+  .process-launch-note {
+    display: none;
+  }
+
+  .process-checks {
+    gap: 5px;
+    margin-top: 8px;
+  }
+
+  .process-check {
+    padding: 6px 8px;
+  }
+
+  .process-check small {
+    display: none;
+  }
+}
+
+@media (max-height: 620px) and (min-width: 761px) {
+  .film-sticky,
+  .process-sticky,
+  .memory-sticky {
+    min-height: 0;
+  }
+}
