@@ -1,20 +1,20 @@
-export function LogoMark({ size = 28, className = '' }: { size?: number; className?: string }) {
+interface LogoMarkProps {
+  size?: number;
+  className?: string;
+}
+
+/**
+ * Brand mark using the latest icon from /public (icon-192.png).
+ * The crop is handled in CSS (see .logo-mark in base.css) so the H tile fills
+ * the same optical box as the old vector mark across navbar, footer and preloader.
+ */
+export function LogoMark({ size = 28, className = '' }: LogoMarkProps) {
   return (
-    <svg
+    <span
       className={`logo-mark ${className}`.trim()}
-      width={(size * 48) / 44}
-      height={size}
-      viewBox="0 0 48 44"
+      style={{ width: size, height: size }}
       aria-hidden="true"
-      focusable="false"
-    >
-      <circle cx="24" cy="10.5" r="9.2" fill="#B18AFF" />
-      <rect x="3" y="23" width="20" height="19" rx="6" fill="#4A9BFF" />
-      <path
-        d="M36 22.5C37 22.5 37.7 23 38.3 24.1L46.2 39.1C47 40.9 46.1 42 44.2 42H27.8C25.9 42 25 40.9 25.8 39.1L33.7 24.1C34.3 23 35 22.5 36 22.5Z"
-        fill="#1FD68E"
-      />
-    </svg>
+    />
   );
 }
 

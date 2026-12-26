@@ -45,11 +45,7 @@ export function Preloader() {
   return (
     <div className={`preloader ${leaving ? 'out' : ''}`} aria-hidden="true">
       <div className="preloader-inner">
-        <div className="preloader-mark">
-          <span className="pm-orb" />
-          <span className="pm-block" />
-          <span className="pm-cone" />
-        </div>
+        <LogoMark size={112} className="preloader-logo" />
         <div className="preloader-word">Hexoda</div>
         <div className="preloader-dots">
           <i />
@@ -57,7 +53,7 @@ export function Preloader() {
           <i />
         </div>
       </div>
-      <LogoMark size={18} className="preloader-corner" />
+      <LogoMark size={22} className="preloader-corner" />
     </div>
   );
 }

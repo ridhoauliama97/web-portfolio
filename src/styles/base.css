@@ -276,9 +276,18 @@ main {
   color: #fff;
 }
 
+.logo-mark {
+  display: inline-block;
+  flex: none;
+  background-image: url('/icon-192.png');
+  background-repeat: no-repeat;
+  background-position: 50% 47%;
+  background-size: 165%;
+  border-radius: 24%;
+}
+
 .brand-mark {
   flex: none;
-  overflow: visible;
 }
 
 .brand-text {
@@ -330,48 +339,21 @@ main {
   gap: 18px;
 }
 
-.preloader-mark {
-  position: relative;
-  width: 86px;
-  height: 82px;
+.preloader-logo {
+  border-radius: 27%;
+  box-shadow: 0 24px 44px -20px rgba(37, 51, 255, 0.5);
+  animation: preloadLogoIn 0.65s var(--ease-out) both, preloadBob 2.2s 0.65s ease-in-out infinite;
 }
 
-.pm-orb,
-.pm-block,
-.pm-cone {
-  position: absolute;
-  animation: preloadBob 1.2s ease-in-out infinite;
-}
-
-.pm-orb {
-  left: 30px;
-  top: 0;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--violet);
-}
-
-.pm-block {
-  left: 4px;
-  top: 38px;
-  width: 42px;
-  height: 40px;
-  border-radius: 13px;
-  background: var(--blue-soft);
-  animation-delay: 0.15s;
-}
-
-.pm-cone {
-  right: 2px;
-  top: 36px;
-  width: 0;
-  height: 0;
-  border-left: 19px solid transparent;
-  border-right: 19px solid transparent;
-  border-bottom: 42px solid var(--green);
-  filter: drop-shadow(0 2px 0 rgba(11, 11, 42, 0.08));
-  animation-delay: 0.3s;
+@keyframes preloadLogoIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @keyframes preloadBob {
@@ -1162,8 +1144,8 @@ main {
   }
 
   .site-nav .brand-mark {
-    width: 23px;
-    height: 21px;
+    width: 24px;
+    height: 24px;
   }
 
   .nav-cta {
