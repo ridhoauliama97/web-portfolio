@@ -11,7 +11,7 @@ interface ContactSectionProps {
   inquiry: InquiryDraft | null;
 }
 
-const TYPES = ['Intro call', 'Launch sprint', 'Product partner', 'Just saying hi'];
+const TYPES = ['Intro call', 'Project build', 'AI integration', 'Just saying hi'];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const COPY_TIMEOUT = 2200;
 const FORM_ENDPOINT = `https://formsubmit.co/ajax/${site.email}`;
@@ -22,7 +22,7 @@ type Errors = Partial<Record<'name' | 'email' | 'brief', string>>;
 export function ContactSection({ inquiry }: ContactSectionProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [projectType, setProjectType] = useState('Launch sprint');
+  const [projectType, setProjectType] = useState('Project build');
   const [brief, setBrief] = useState('');
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>('idle');

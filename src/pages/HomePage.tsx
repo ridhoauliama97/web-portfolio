@@ -6,9 +6,9 @@ import { Footer } from '../components/Footer';
 import { Hero } from '../components/Hero';
 import { IdeaCloud } from '../components/IdeaCloud';
 import { MemoryStory } from '../components/MemoryStory';
-import { PackagesSection } from '../components/PackagesSection';
 import { PartnerBand } from '../components/PartnerBand';
 import { ProcessStory } from '../components/ProcessStory';
+import { ServicesSection } from '../components/ServicesSection';
 import { StackSection } from '../components/StackSection';
 import { WorkGrid } from '../components/WorkGrid';
 import type { InquiryDraft, InquiryRequest } from '../lib/inquiry';
@@ -30,7 +30,7 @@ export function HomePage({ inquiry, onInquiry }: HomePageProps) {
       <MemoryStory />
       <StackSection />
       <PartnerBand />
-      <PackagesSection onInquiry={onInquiry} />
+      <ServicesSection onInquiry={onInquiry} />
       <ContactSection inquiry={inquiry} />
       <FaqSection />
       <Footer onInquiry={onInquiry} />

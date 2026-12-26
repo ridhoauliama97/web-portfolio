@@ -50,7 +50,7 @@ export function Hero({ onInquiry }: HeroProps) {
       return;
     }
     setError('');
-    onInquiry({ email: value, projectType: 'Launch sprint' });
+    onInquiry({ email: value, projectType: 'Project build' });
   };
 
   return (

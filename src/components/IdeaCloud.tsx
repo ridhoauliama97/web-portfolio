@@ -53,7 +53,7 @@ export function IdeaCloud({ onInquiry }: IdeaCloudProps) {
       return;
     }
     setHint('');
-    onInquiry({ brief: value, projectType: 'Launch sprint' });
+    onInquiry({ brief: value, projectType: 'Project build' });
   };
 
   const rows: [IdeaChip[], IdeaChip[]] = [ideaChips.slice(0, 4), ideaChips.slice(6)];

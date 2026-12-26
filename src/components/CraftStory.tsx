@@ -95,7 +95,7 @@ export function CraftStory({ onInquiry }: CraftStoryProps) {
 
   const startCustomProject = () => {
     onInquiry({
-      projectType: 'Launch sprint',
+      projectType: 'Project build',
       brief: `I’d love a ${shape} / ${color.label.toLowerCase()} / ${eyesLabel} kind of project. Let’s make something that feels like this.`,
     });
   };

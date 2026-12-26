@@ -667,10 +667,10 @@
 }
 
 /* =========================================================
-   Packages
+   Services
    ========================================================= */
 
-.packages {
+.services {
   position: relative;
   z-index: 2;
   padding: 86px 24px 112px;
@@ -678,12 +678,12 @@
   scroll-margin-top: 10px;
 }
 
-.packages-in {
+.services-in {
   max-width: 1120px;
   margin: 0 auto;
 }
 
-.packages h2 {
+.services h2 {
   font-family: var(--font-d);
   font-weight: 800;
   font-size: clamp(38px, 4.8vw, 64px);
@@ -693,19 +693,19 @@
   text-wrap: balance;
 }
 
-.packages h2 span {
+.services h2 span {
   color: var(--blue);
 }
 
-.packages-sub {
-  max-width: 560px;
+.services-sub {
+  max-width: 620px;
   margin: 16px auto 0;
   font-size: 16px;
   line-height: 1.55;
   color: var(--sub);
 }
 
-.package-grid {
+.services-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
@@ -714,7 +714,7 @@
   text-align: left;
 }
 
-.package-card {
+.service-card {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -725,12 +725,12 @@
   transition: transform 0.3s var(--ease-out), box-shadow 0.3s;
 }
 
-.package-card:hover {
+.service-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 0 0 1px #d7dae8, 0 34px 60px -36px rgba(25, 30, 120, 0.42);
 }
 
-.package-card.featured {
+.service-card.featured {
   z-index: 1;
   padding: 24px 22px 20px;
   border: 3px solid transparent;
@@ -740,7 +740,7 @@
   box-shadow: 0 32px 60px -28px rgba(80, 70, 255, 0.62);
 }
 
-.package-badge {
+.service-badge {
   position: absolute;
   top: 20px;
   right: 20px;
@@ -754,106 +754,79 @@
   box-shadow: 0 4px 10px -6px rgba(0, 0, 0, 0.3);
 }
 
-.package-name {
+.service-top {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-family: var(--font-d);
-  font-weight: 800;
-  font-size: 22px;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
-  color: var(--ink);
+  gap: 11px;
+  min-height: 46px;
 }
 
-.package-card.featured .package-name {
+.service-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+}
+
+.service-icon-code {
+  color: var(--blue);
+  background: #eef1ff;
+}
+
+.service-icon-spark {
   color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
 }
 
-.package-price {
-  display: flex;
-  align-items: flex-end;
-  gap: 12px;
-  min-height: 78px;
-  margin-top: 20px;
+.service-icon-gauge {
+  color: #0a7d5a;
+  background: #e4f9f1;
 }
 
-.price-main {
-  display: inline-flex;
-  align-items: flex-start;
-  gap: 2px;
-  font-family: var(--font-d);
-  line-height: 0.82;
-  letter-spacing: -0.055em;
-  color: var(--ink);
-}
-
-.package-card.featured .price-main {
-  color: #fff;
-}
-
-.price-main small {
-  align-self: flex-start;
-  margin-top: 6px;
-  margin-right: 2px;
-  font-family: var(--font-b);
+.service-kicker {
   font-size: 11px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0;
-  color: var(--sub);
-}
-
-.package-card.featured .price-main small {
-  color: rgba(255, 255, 255, 0.78);
-}
-
-.price-main sup {
-  margin-top: 4px;
-  font-size: 26px;
   font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sub-2);
 }
 
-.price-main b {
-  font-size: 78px;
-  font-weight: 800;
-  line-height: 0.82;
-}
-
-.price-main b.custom {
-  padding-bottom: 3px;
-  font-size: 50px;
-  line-height: 1;
-  letter-spacing: -0.045em;
-}
-
-.price-note {
-  max-width: 132px;
-  padding-bottom: 4px;
-  font-size: 11.5px;
-  line-height: 1.35;
-  color: var(--sub);
-}
-
-.package-card.featured .price-note {
+.service-card.featured .service-kicker {
   color: rgba(255, 255, 255, 0.8);
 }
 
-.package-desc {
-  min-height: 44px;
-  margin-top: 14px;
+.service-name {
+  min-height: 2.1em;
+  margin-top: 20px;
+  max-width: 310px;
+  font-family: var(--font-d);
+  font-weight: 800;
+  font-size: clamp(23px, 2vw, 27px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.service-card.featured .service-name {
+  color: #fff;
+}
+
+.service-desc {
+  min-height: 68px;
+  margin-top: 11px;
   font-size: 14.5px;
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--sub);
 }
 
-.package-card.featured .package-desc {
+.service-card.featured .service-desc {
   color: rgba(255, 255, 255, 0.92);
 }
 
-.package-features {
+.service-features {
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -862,36 +835,46 @@
   padding: 0;
 }
 
-.package-features li {
+.service-features li {
   display: flex;
   align-items: flex-start;
   gap: 8px;
+  color: var(--ink);
   font-size: 13.5px;
   line-height: 1.4;
-  color: var(--ink);
 }
 
-.package-features svg {
-  flex: none;
-  margin-top: 2px;
-  color: var(--blue);
-}
-
-.package-card.featured .package-features li {
+.service-card.featured .service-features li {
   color: #fff;
 }
 
-.package-card.featured .package-features svg {
+.service-check {
+  flex: none;
+  display: grid;
+  place-items: center;
   width: 18px;
   height: 18px;
   margin-top: 1px;
-  padding: 2px;
   border-radius: 50%;
+  background: #eef1ff;
+  color: var(--blue);
+  font-family: var(--font-b);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.service-card:nth-child(3) .service-check {
+  color: #0a7d5a;
+  background: #e4f9f1;
+}
+
+.service-card.featured .service-check {
   background: rgba(255, 255, 255, 0.2);
   color: #fff;
 }
 
-.package-cta {
+.service-cta {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -904,24 +887,24 @@
   color: #fff;
   font-size: 14px;
   font-weight: 600;
-  transition: transform 0.25s var(--ease), background 0.25s, box-shadow 0.25s;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s;
 }
 
-.package-cta:hover {
+.service-cta:hover {
   transform: translateY(-2px);
   box-shadow: 0 14px 24px -16px rgba(11, 11, 42, 0.6);
 }
 
-.package-card.featured .package-cta {
+.service-card.featured .service-cta {
   background: #fff;
   color: var(--ink);
 }
 
-.package-card.featured .package-cta:hover {
+.service-card.featured .service-cta:hover {
   box-shadow: 0 14px 24px -14px rgba(0, 0, 0, 0.35);
 }
 
-.pkg-arrow {
+.service-arrow {
   flex: none;
   display: grid;
   place-items: center;
@@ -933,16 +916,16 @@
   transition: transform 0.3s var(--ease);
 }
 
-.package-card.featured .pkg-arrow {
+.service-card.featured .service-arrow {
   background: var(--blue);
   color: #fff;
 }
 
-.package-cta:hover .pkg-arrow {
+.service-cta:hover .service-arrow {
   transform: translateX(3px);
 }
 
-.packages-foot {
+.services-foot {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -953,18 +936,18 @@
   color: var(--sub);
 }
 
-.packages-foot b {
+.services-foot b {
   color: var(--ink);
   font-weight: 600;
 }
 
-.pkg-foot-icon {
+.services-foot-icon {
   display: inline-flex;
   color: var(--coral);
 }
 
 @media (max-width: 1023px) {
-  .package-grid {
+  .services-grid {
     grid-template-columns: 1fr;
     gap: 18px;
     max-width: 520px;
@@ -973,77 +956,62 @@
 }
 
 @media (max-width: 760px) {
-  .packages {
+  .services {
     padding: 64px 16px 78px;
   }
 
-  .packages h2 {
+  .services h2 {
     font-size: clamp(34px, 9.2vw, 46px);
   }
 
-  .packages-sub {
-    max-width: 350px;
+  .services-sub {
+    max-width: 360px;
     font-size: 14.5px;
   }
 
-  .package-grid {
+  .services-grid {
     gap: 16px;
     margin-top: 28px;
   }
 
-  .package-card {
+  .service-card {
     padding: 22px 20px 20px;
     border-radius: 22px;
   }
 
-  .package-card.featured {
+  .service-card.featured {
     padding: 19px 17px 17px;
   }
 
-  .package-badge {
+  .service-badge {
     top: 16px;
     right: 16px;
     padding: 6px 10px;
     font-size: 10.5px;
   }
 
-  .package-name {
-    font-size: 20px;
-  }
-
-  .package-price {
-    min-height: 68px;
-    margin-top: 16px;
-  }
-
-  .price-main b {
-    font-size: 68px;
-  }
-
-  .price-main b.custom {
-    font-size: 44px;
-  }
-
-  .price-main sup {
-    font-size: 22px;
-  }
-
-  .package-desc {
+  .service-name {
     min-height: 0;
-    margin-top: 12px;
+    margin-top: 16px;
+    font-size: 23px;
+  }
+
+  .service-desc {
+    min-height: 0;
+    margin-top: 9px;
     font-size: 13.5px;
   }
 
-  .package-features {
+  .service-features {
     gap: 9px;
     margin: 15px 0 20px;
   }
 
-  .package-features li {
+  .service-features li {
     font-size: 13px;
   }
 
-  .packages-foot {
+  .services-foot {
     gap: 6px;
     margin-top: 22px;
     font-size: 12px;

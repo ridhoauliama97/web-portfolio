@@ -315,7 +315,7 @@ export function ProcessStory({ onInquiry }: ProcessStoryProps) {
             </span>
           </div>
 
-          <button type="button" className="btn process-cta" onClick={() => onInquiry({ projectType: 'Launch sprint' })}>
+          <button type="button" className="btn process-cta" onClick={() => onInquiry({ projectType: 'Project build' })}>
             Start your project
             <span className="btn-circle" aria-hidden="true">
               →

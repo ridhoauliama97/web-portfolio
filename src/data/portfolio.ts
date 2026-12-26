@@ -101,18 +101,19 @@ export interface StackGroup {
   note: string;
 }
 
-export interface PackagePlan {
+export type ServiceIcon = 'code' | 'spark' | 'gauge';
+
+export interface ServicePlan {
   id: string;
   name: string;
-  price: string;
-  pricePrefix?: string;
-  priceNote: string;
+  kicker: string;
   description: string;
   features: string[];
   cta: string;
+  inquiryType: string;
+  icon: ServiceIcon;
   featured?: boolean;
   badge?: string;
-  inquiryType: string;
 }
 
 export interface FaqItem {
@@ -158,7 +159,7 @@ export const site = {
 export const navItems: NavItem[] = [
   { id: 'work', label: 'Work', blurb: 'Six disciplines, one developer', icon: 'pixel' },
   { id: 'process', label: 'Process', blurb: 'From first hello to launch', icon: 'block' },
-  { id: 'packages', label: 'Packages', blurb: 'Simple ways to work together', icon: 'can' },
+  { id: 'services', label: 'Services', blurb: 'Ways I can help you ship', icon: 'can' },
   { id: 'faq', label: 'FAQ', blurb: 'Questions, answered', icon: 'loop' },
 ];
 
@@ -650,39 +651,38 @@ export const stackGroups: StackGroup[] = [
   },
 ];
 
-export const packages: PackagePlan[] = [
+export const services: ServicePlan[] = [
   {
-    id: 'intro',
-    name: 'Intro call',
-    price: '$0',
-    priceNote: '30 minutes · free',
-    description: 'A relaxed chat about your idea, goals and whether I’m the right fit.',
-    features: ['30-minute video call', 'Honest feasibility check', 'Quick scope + next steps', 'No obligation, no pitch deck'],
-    cta: 'Book intro call',
-    inquiryType: 'Intro call',
+    id: 'fullstack',
+    name: 'Full-Stack Development',
+    kicker: '01 · Build',
+    description: 'Complete web products, designed and engineered end to end — from the first screen to the database and deployment.',
+    features: ['Web apps, dashboards & product sites', 'React, Next.js, TypeScript & Tailwind', 'Node, Python, Postgres & REST APIs', 'Responsive, fast & accessible by default'],
+    cta: 'Discuss a project',
+    inquiryType: 'Project build',
+    icon: 'code',
   },
   {
-    id: 'sprint',
-    name: 'Launch sprint',
-    price: '$4k',
-    pricePrefix: 'from',
-    priceNote: '2–3 weeks · fixed scope',
-    description: 'One sharp deliverable, designed and built end-to-end.',
-    features: ['Landing page, web app or MVP slice', 'Design + full-stack build', 'Responsive + accessible', 'Launch checklist + handover'],
-    cta: 'Start a sprint',
+    id: 'ai',
+    name: 'AI Integration & Automation',
+    kicker: '02 · AI',
+    description: 'Practical AI features that save time and make your product smarter — not AI for the sake of it.',
+    features: ['AI chat & assistants grounded in your data', 'OpenAI & Gemini API integration', 'Workflow automation & internal tools', 'Guardrails, evaluation & clean UX'],
+    cta: 'Discuss a project',
+    inquiryType: 'AI integration',
+    icon: 'spark',
     featured: true,
-    badge: 'Most popular',
-    inquiryType: 'Launch sprint',
+    badge: 'Focus area',
   },
   {
-    id: 'partner',
-    name: 'Product partner',
-    price: 'Custom',
-    priceNote: 'Monthly · flexible',
-    description: 'Embedded full-stack development and AI integration for teams shipping every week.',
-    features: ['Full-stack build + AI integrations', 'WebGL, motion & creative development', 'Async updates + weekly demos', 'Pause or stop with 2 weeks’ notice'],
-    cta: 'Let’s talk',
-    inquiryType: 'Product partner',
+    id: 'polish',
+    name: 'UI, Performance & Deployment',
+    kicker: '03 · Polish',
+    description: 'Turn a working app into a release you are proud to ship — faster, clearer and ready for real users.',
+    features: ['UI/UX polish & design systems', 'Core Web Vitals & speed tuning', 'Accessibility & responsive QA', 'CI/CD, cloud deployment & handover'],
+    cta: 'Discuss a project',
+    inquiryType: 'Project build',
+    icon: 'gauge',
   },
 ];
 
@@ -787,7 +787,7 @@ export const legalPages: LegalPage[] = [
       {
         heading: 'Portfolio information',
         paragraphs: [
-          'The projects, packages, availability and response times shown here are portfolio information and may be updated from time to time. Unless we have signed a written agreement, nothing on this site is an offer, a binding quote or a guarantee of a particular result.',
+          'The projects, services, availability and response times shown here are portfolio information and may be updated from time to time. Unless we have signed a written agreement, nothing on this site is an offer, a binding quote or a guarantee of a particular result.',
         ],
       },
       {

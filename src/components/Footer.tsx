@@ -25,7 +25,7 @@ export function Footer({ onInquiry }: FooterProps) {
     }
     setError('');
     setEmail('');
-    onInquiry({ email: value, projectType: 'Launch sprint' });
+    onInquiry({ email: value, projectType: 'Project build' });
   };
 
   return (
@@ -88,7 +88,7 @@ export function Footer({ onInquiry }: FooterProps) {
                 {social.label} <ArrowUpRight size={13} aria-hidden="true" />
               </a>
             ))}
-            <Link to="/#packages">Book an intro call</Link>
+            <Link to="/#contact">Discuss a project</Link>
           </nav>
 
           <nav className="footer-col" aria-label="More">
